@@ -1,29 +1,35 @@
-#Number Guessing Game Code
+# Number Guessing Game Code
 
 import random
 
-#Assigning a random value between 1-100
-randomNum = random.randint(1, 100)
+# Assigning a random value between 1-100
+n = random.randint(1, 100)
+attempts = 0
 
-attempts=0 #Counting Attempts
+while attempts < 5:
+    try:
+        # Taking guess input from user
+        g = int(input("Enter guessing number between 1-100: "))
+    except ValueError:
+        print("Please enter a valid integer!")
+        continue
 
-while attempts<5:
-   #Taking guess input from user 
-   n=int(input("Enter Guessing Number between 1-100 :"))    
+    if g < 1 or g > 100:
+        print("Guess must be between 1 and 100!")
+        continue
 
-   if n == randomNum:
-      print(f"Found Random Number: {randomNum} ")
-      print("You Win !!")
-      break
-   elif randomNum > n: 
-      print("Too Low !! Try Again ")
-   else:
-      print("Too High !! Try Again ")
+    attempts += 1
 
-   attempts += 1
+    if n == g:
+        print(f"Found Random Number: {g}")
+        print("You Win!")
+        break
+    elif n > g:
+        print("Too Low!")
+    else:
+        print("Too High!")
+else:
+    print("You Lose!")
+    print("Random Number was", n)
 
-else: 
-     print("You Lose !!") 
-
-print("Random Number was",randomNum)
-print("Game Over!!")
+print("Game Over!")
